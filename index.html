@@ -30,15 +30,11 @@
       min-height: 76px; display: flex; align-items: center;
       justify-content: space-between; gap: 20px;
     }
-    .brand { display:flex; align-items:center; gap:14px; }
+    .brand { display:flex; align-items:center; gap:0; }
     .brand-mark {
-      width:64px; height:64px; object-fit:cover; display:block;
-      border-radius:16px; border:2px solid #e7dfcf;
-      box-shadow:0 5px 16px #26352e18;
-      background:#efe8d9;
+      width:112px; height:72px; object-fit:contain; display:block;
+      border:0; border-radius:0; box-shadow:none; background:transparent;
     }
-    .brand-name { font-size:1.35rem; font-weight:800; color:#315c45; letter-spacing:.5px; }
-    .brand-name span { color:#c58b55; }
     nav { display: flex; gap: 25px; flex-wrap: wrap; }
     nav a { font-size: .95rem; color: #53645a; }
     nav a:hover { color: #bd8150; }
@@ -109,7 +105,7 @@
     /* ปรับการแสดงผลสำหรับหน้าจอแท็บเล็ตและโทรศัพท์ */
     @media (max-width: 760px) {
       .nav { padding: 12px 0; flex-direction: column; }
-      .brand-mark { width:56px; height:56px; }
+      .brand-mark { width:108px; height:66px; }
       nav { justify-content: center; gap: 15px; }
       .hero, .contact-box { grid-template-columns: 1fr; }
       .hero { padding: 45px 0; gap: 25px; }
@@ -126,7 +122,7 @@
   <!-- HEADER คือส่วนหัวของเว็บไซต์ และ NAV คือเมนูเชื่อมไปยังส่วนต่าง ๆ -->
   <header>
     <div class="container nav">
-      <a class="brand" href="#home" aria-label="Mellow Brew หน้าแรก"><img class="brand-mark" src="assets/mellow-brew-mark.webp" alt="โลโก้รูปถ้วยกาแฟ Mellow Brew"><span class="brand-name">MELLOW<span>.</span>BREW</span></a>
+      <a class="brand" href="#home" aria-label="Mellow Brew หน้าแรก"><img class="brand-mark" src="assets/mellow-brew-mark.webp" alt="โลโก้ Mellow Brew Coffee and More"></a>
       <nav aria-label="เมนูหลัก">
         <a href="#home">หน้าแรก</a>
         <a href="#about">เกี่ยวกับร้าน</a>
