@@ -1,258 +1,733 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <!-- กำหนดชุดอักขระให้รองรับภาษาไทย และปรับหน้าเว็บให้เหมาะกับมือถือ -->
+  <!-- กำหนดการแสดงผลภาษาไทย ขนาดหน้าจอ และคำอธิบายเว็บไซต์ -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mellow Brew | คาเฟ่เล็ก ๆ แสนอบอุ่น</title>
+  <meta name="description" content="MELLOW BREW – COFFEE & MORE คาเฟ่เล็ก ๆ สำหรับช่วงเวลาพักผ่อน กาแฟ เครื่องดื่ม และขนมอบ">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>MELLOW BREW – COFFEE & MORE</title>
 
   <style>
-    /* CSS ใช้ตกแต่งสี ตัวอักษร ระยะห่าง และการจัดวางหน้าเว็บไซต์ */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: "Tahoma", sans-serif;
-      color: #26352e;
-      background: #fbfaf6;
-      line-height: 1.7;
+    /* สีหลักของแบรนด์: ครีม เขียวหม่น และน้ำตาลกาแฟ */
+    :root {
+      --cream: #f8f6ef;
+      --cream-deep: #eeeade;
+      --paper: #fffefa;
+      --sage: #e9eee5;
+      --sage-dark: #cbd6c5;
+      --green: #294b39;
+      --green-soft: #476b54;
+      --coffee: #553528;
+      --caramel: #b77f50;
+      --ink: #28362f;
+      --muted: #778078;
+      --line: #e5e2d8;
+      --shadow: 0 18px 55px rgba(38, 53, 44, .10);
+      --radius-lg: 28px;
     }
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(1100px, 90%); margin: auto; }
 
-    /* ส่วนหัวเว็บไซต์และเมนูนำทาง */
-    header {
-      background: rgba(251,250,246,.95);
-      border-bottom: 1px solid #e9e5dc;
-      position: sticky; top: 0; z-index: 10;
-      backdrop-filter: blur(12px);
+    /* ตั้งค่าพื้นฐานให้ทุกส่วนจัดวางได้ง่าย */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+    body {
+      font-family: Tahoma, "Leelawadee UI", sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(1160px, 90%); margin-inline: auto; }
+    .eyebrow {
+      color: var(--caramel); font-size: .75rem; font-weight: 800;
+      letter-spacing: .19em; text-transform: uppercase;
+    }
+    .section-title {
+      color: var(--green); font-size: clamp(1.8rem, 3.4vw, 2.65rem);
+      line-height: 1.3; margin: 7px 0 10px;
+    }
+    .section-copy { color: var(--muted); max-width: 620px; }
+    .section-heading { margin-bottom: 34px; }
+    .section-heading.center { text-align: center; }
+    .section-heading.center .section-copy { margin-inline: auto; }
+
+    /* แถบข้อความบาง ๆ เหนือเมนูหลัก */
+    .topline {
+      background: var(--green); color: #f5f2e8;
+      font-size: .72rem; letter-spacing: .12em;
+    }
+    .topline-inner {
+      min-height: 32px; display: flex; justify-content: space-between;
+      align-items: center; gap: 18px;
+    }
+    .topline span:last-child { color: #d8dfd2; letter-spacing: .04em; }
+
+    /* ส่วนหัวติดด้านบน พร้อมโลโก้จริงของ MELLOW BREW */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(248, 246, 239, .94);
+      border-bottom: 1px solid rgba(229, 226, 216, .85);
+      backdrop-filter: blur(14px);
     }
     .nav {
-      min-height: 76px; display: flex; align-items: center;
-      justify-content: space-between; gap: 20px;
+      min-height: 112px; display: flex; align-items: center;
+      justify-content: space-between; gap: 26px;
     }
-    .brand { display:flex; align-items:center; gap:0; }
-    .brand-mark {
-      width:112px; height:72px; object-fit:contain; display:block;
-      border:0; border-radius:0; box-shadow:none; background:transparent;
+    .brand { display: inline-flex; align-items: center; flex: 0 0 auto; }
+    .brand-logo {
+      width: 164px; height: 108px; object-fit: contain;
+      object-position: left center;
     }
-    nav { display: flex; gap: 25px; flex-wrap: wrap; }
-    nav a { font-size: .95rem; color: #53645a; }
-    nav a:hover { color: #bd8150; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.3vw, 30px); }
+    .nav-links a {
+      position: relative; color: #59665d; font-size: .9rem;
+      transition: color .22s ease;
+    }
+    .nav-links a:not(.nav-cta)::after {
+      content: ""; position: absolute; left: 0; bottom: -7px;
+      width: 0; height: 1px; background: var(--caramel);
+      transition: width .22s ease;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links .nav-cta {
+      background: var(--green); color: white; border-radius: 999px;
+      padding: 10px 18px; transition: background .2s, transform .2s;
+    }
+    .nav-links .nav-cta:hover { background: var(--coffee); transform: translateY(-2px); }
+    .nav-toggle {
+      display: none; width: 44px; height: 44px; border: 1px solid var(--line);
+      border-radius: 50%; background: var(--paper); color: var(--green);
+      align-items: center; justify-content: center;
+    }
+    .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+      content: ""; display: block; width: 17px; height: 2px;
+      background: currentColor; border-radius: 3px; position: relative;
+      transition: transform .2s ease, top .2s ease;
+    }
+    .nav-toggle span::before { position: absolute; top: -6px; }
+    .nav-toggle span::after { position: absolute; top: 6px; }
+    .nav-toggle[aria-expanded="true"] span { background: transparent; }
+    .nav-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
 
-    /* ส่วนแนะนำร้าน (Hero) */
-    .hero {
-      min-height: 490px; display: grid; grid-template-columns: 1.05fr .95fr;
-      align-items: center; gap: 42px; padding: 65px 0;
+    /* ปุ่มหลักของเว็บไซต์ */
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 11px 22px; border-radius: 999px;
+      background: var(--green); color: #fff; font-weight: 700; font-size: .9rem;
+      border: 1px solid var(--green);
+      box-shadow: 0 8px 20px rgba(41, 75, 57, .12);
+      transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
     }
-    .eyebrow { color: #b57a4b; font-weight: bold; letter-spacing: 2px; font-size: .8rem; }
-    h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.18; margin: 14px 0 20px; color: #294b39; }
-    .hero p { color: #68756c; max-width: 490px; margin-bottom: 28px; }
-    .btn {
-      display: inline-block; background: #315c45; color: white;
-      padding: 12px 23px; border-radius: 999px; font-weight: bold;
-      transition: .2s;
+    .button:hover {
+      background: var(--coffee); border-color: var(--coffee);
+      transform: translateY(-3px); box-shadow: 0 13px 24px rgba(41, 75, 57, .17);
     }
-    .btn:hover { background: #244633; transform: translateY(-2px); }
-    .hero img { width: 100%; height: 360px; object-fit: cover; border-radius: 28px; box-shadow: 0 18px 45px #314b3520; }
+    .button .arrow { font-size: 1.1rem; transition: transform .22s ease; }
+    .button:hover .arrow { transform: translateX(3px); }
+    .button-outline {
+      background: transparent; border-color: #c8d2c4; color: var(--green);
+      box-shadow: none;
+    }
+    .button-outline:hover { color: #fff; }
 
-    /* รูปแบบหัวข้อของแต่ละส่วน */
-    section { padding: 68px 0; }
-    .section-head { text-align: center; margin-bottom: 34px; }
-    .section-head h2 { font-size: 2rem; color: #294b39; margin-bottom: 7px; }
-    .section-head p { color: #7a857d; }
-
-    /* การ์ดเมนูสินค้า ใช้ article แบ่งข้อมูลแต่ละรายการ */
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .card {
-      background: white; border: 1px solid #eeeae1; border-radius: 20px;
-      overflow: hidden; box-shadow: 0 8px 25px #26352e0a;
+    /* Hero: ข้อความต้อนรับคู่กับภาพบรรยากาศร้าน */
+    .hero { padding: 68px 0 66px; }
+    .hero-grid {
+      display: grid; grid-template-columns: .92fr 1.08fr;
+      align-items: center; gap: clamp(38px, 6vw, 82px);
     }
-    .card img { width: 100%; height: 190px; object-fit: cover; display: block; }
-    .card-content { padding: 19px; }
-    .card h3 { color: #315c45; margin-bottom: 5px; }
-    .card p { color: #778078; font-size: .92rem; min-height: 48px; }
-    .price { color: #b57a4b; font-weight: bold; margin-top: 10px; }
-
-    /* ตารางราคา ใช้ table, tr, th และ td */
-    .price-wrap { background: #f1f3ed; border-radius: 22px; padding: 28px; }
-    table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; }
-    th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid #eee; }
-    th { background: #315c45; color: white; }
-    tr:last-child td { border-bottom: 0; }
-    td:last-child { text-align: right; font-weight: bold; color: #b57a4b; }
-
-    /* แบบฟอร์มติดต่อ ใช้ label และ input เพื่อรับข้อมูล */
-    .contact-box {
-      display: grid; grid-template-columns: .8fr 1.2fr; gap: 35px;
-      background: #fff; border: 1px solid #eeeae1; border-radius: 22px; padding: 32px;
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--caramel); font-size: .76rem; font-weight: 800;
+      letter-spacing: .15em;
     }
-    .contact-box h2 { color: #294b39; margin-bottom: 10px; }
-    .contact-box p { color: #778078; }
-    form { display: grid; gap: 12px; }
-    label { font-weight: bold; font-size: .9rem; }
-    input, textarea {
-      width: 100%; padding: 12px 14px; border: 1px solid #dce2da;
-      border-radius: 10px; font: inherit; background: #fcfcfa;
+    .hero-kicker::before { content: ""; width: 28px; height: 1px; background: var(--caramel); }
+    .hero h1 {
+      color: var(--green); font-size: clamp(2.55rem, 5vw, 4.5rem);
+      line-height: 1.22; letter-spacing: -.035em; margin: 17px 0 20px;
     }
-    input:focus, textarea:focus { outline: 2px solid #b9d0bd; border-color: #71977b; }
-    textarea { min-height: 100px; resize: vertical; }
-    button { border: 0; cursor: pointer; font: inherit; justify-self: start; }
+    .hero h1 em { color: var(--caramel); font-style: normal; }
+    .hero-text { max-width: 510px; color: #69766d; font-size: 1rem; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
+    .hero-note {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 27px; color: #7d867d; font-size: .78rem; letter-spacing: .04em;
+    }
+    .hero-note::before { content: "✳"; color: var(--caramel); font-size: 1.15rem; }
+    .hero-visual { position: relative; padding: 0 12px 16px 0; }
+    .hero-photo {
+      width: 100%; height: clamp(340px, 42vw, 500px);
+      object-fit: cover; border-radius: 44% 44% 24px 24px / 31% 31% 24px 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-visual::after {
+      content: ""; position: absolute; z-index: -1; right: -3px; bottom: 0;
+      width: 74%; height: 75%; border: 1px solid var(--sage-dark);
+      border-radius: 45% 45% 24px 24px / 31% 31% 24px 24px;
+    }
+    .photo-caption {
+      position: absolute; left: -28px; bottom: 42px;
+      display: flex; align-items: center; gap: 11px;
+      padding: 13px 17px; background: var(--paper);
+      border: 1px solid rgba(229, 226, 216, .8); border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(38, 53, 44, .12);
+    }
+    .caption-mark {
+      width: 36px; height: 36px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--sage); color: var(--green); font-size: 1.1rem;
+    }
+    .photo-caption strong { display: block; color: var(--green); font-size: .82rem; }
+    .photo-caption small { display: block; color: var(--muted); font-size: .68rem; }
+
+    /* แถบแนะนำหมวดเครื่องดื่มและขนม */
+    .offerings { padding: 0 0 70px; }
+    .offering-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .offering {
+      display: flex; justify-content: center; align-items: center; gap: 13px;
+      padding: 20px 15px; text-align: left;
+    }
+    .offering + .offering { border-left: 1px solid var(--line); }
+    .offering-icon {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--sage);
+      color: var(--green); font-size: 1.05rem;
+    }
+    .offering strong { display: block; color: var(--green); font-size: .88rem; }
+    .offering small { color: var(--muted); font-size: .72rem; }
+
+    /* เรื่องราวของร้าน */
+    .story { background: var(--sage); padding: 88px 0; overflow: hidden; }
+    .story-grid {
+      display: grid; grid-template-columns: .85fr 1.15fr;
+      align-items: center; gap: clamp(36px, 7vw, 96px);
+    }
+    .story-card {
+      position: relative; padding: 34px 32px 30px;
+      background: rgba(255, 254, 250, .72); border: 1px solid rgba(255,255,255,.85);
+      border-radius: var(--radius-lg); min-height: 250px;
+    }
+    .story-card::before {
+      content: "“"; position: absolute; top: 0; left: 23px;
+      color: #c8d4c1; font-family: Georgia, serif; font-size: 6rem; line-height: 1;
+    }
+    .story-quote {
+      position: relative; padding-top: 54px; color: var(--green);
+      font-family: Georgia, "Tahoma", serif; font-size: clamp(1.45rem, 2.5vw, 2rem);
+      line-height: 1.45;
+    }
+    .story-sign { margin-top: 22px; color: var(--caramel); font-size: .72rem; letter-spacing: .17em; font-weight: 800; }
+    .story-copy p { color: #667369; margin-top: 13px; }
+    .story-copy .section-copy { max-width: 540px; }
+    .story-divider { display: block; width: 52px; height: 2px; background: var(--caramel); margin: 22px 0; }
+
+    /* เมนูแนะนำ แสดงเป็นการ์ดภาพสินค้า */
+    .menu-section { padding: 88px 0 80px; }
+    .menu-top {
+      display: flex; align-items: end; justify-content: space-between;
+      gap: 24px; margin-bottom: 32px;
+    }
+    .menu-top .section-heading { margin: 0; }
+    .menu-top .section-copy { max-width: 450px; }
+    .menu-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 23px; }
+    .menu-card {
+      position: relative; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 22px; overflow: hidden;
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-7px); box-shadow: 0 18px 36px rgba(38,53,44,.12);
+      border-color: #d5d8cc;
+    }
+    .menu-image-wrap { overflow: hidden; position: relative; }
+    .menu-card img {
+      width: 100%; height: 230px; object-fit: cover;
+      transition: transform .55s cubic-bezier(.2,.7,.2,1);
+    }
+    .menu-card:hover img { transform: scale(1.045); }
+    .menu-type {
+      position: absolute; left: 17px; top: 16px;
+      background: rgba(248,246,239,.94); color: var(--green);
+      border-radius: 999px; padding: 6px 11px;
+      font-size: .64rem; font-weight: 800; letter-spacing: .13em;
+    }
+    .menu-info { padding: 20px 21px 22px; }
+    .menu-info h3 { color: var(--green); font-size: 1.12rem; margin-bottom: 5px; }
+    .menu-info p { color: var(--muted); font-size: .86rem; min-height: 48px; }
+    .menu-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 16px; padding-top: 13px; border-top: 1px solid #efede6;
+    }
+    .menu-bottom small { color: #929a91; font-size: .72rem; }
+    .menu-price { color: var(--caramel); font-weight: 800; font-size: 1rem; }
+
+    /* ตารางเมนูและราคา */
+    .price-section { background: #f0eee5; padding: 78px 0; }
+    .price-layout {
+      display: grid; grid-template-columns: .78fr 1.22fr;
+      align-items: center; gap: 55px;
+    }
+    .price-intro p { color: var(--muted); max-width: 370px; }
+    .price-intro .button { margin-top: 22px; }
+    .price-paper {
+      background: var(--paper); padding: 24px 28px;
+      border: 1px solid #e7e3d9; border-radius: 21px;
+      box-shadow: 0 12px 35px rgba(38,53,44,.06);
+    }
+    .price-paper table { width: 100%; border-collapse: collapse; }
+    .price-paper th {
+      text-align: left; color: #8b9188; font-size: .7rem;
+      letter-spacing: .14em; font-weight: 800; padding: 0 0 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .price-paper th:last-child, .price-paper td:last-child { text-align: right; }
+    .price-paper td {
+      padding: 13px 0; border-bottom: 1px solid #efede6;
+      color: #526157; font-size: .9rem;
+    }
+    .price-paper tbody tr:last-child td { border-bottom: 0; }
+    .price-paper td:last-child { color: var(--caramel); font-weight: 800; }
+
+    /* ติดต่อร้านและแบบฟอร์ม */
+    .contact-section { padding: 90px 0; }
+    .contact-panel {
+      display: grid; grid-template-columns: .9fr 1.1fr; gap: 45px;
+      padding: clamp(24px, 4vw, 48px); background: var(--green);
+      border-radius: 30px; color: #f8f6ef; overflow: hidden; position: relative;
+    }
+    .contact-panel::after {
+      content: ""; position: absolute; width: 270px; height: 270px;
+      border: 1px solid rgba(221,231,214,.14); border-radius: 50%;
+      right: -80px; bottom: -160px; pointer-events: none;
+    }
+    .contact-info { position: relative; z-index: 1; }
+    .contact-info .eyebrow { color: #d8b18c; }
+    .contact-info h2 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); line-height: 1.25; margin: 10px 0 14px; }
+    .contact-info > p { color: #d1dbd0; max-width: 390px; font-size: .91rem; }
+    .contact-details { display: grid; gap: 13px; margin-top: 29px; }
+    .contact-detail { display: flex; align-items: center; gap: 12px; color: #edf0e8; font-size: .87rem; }
+    .contact-detail span:first-child {
+      width: 36px; height: 36px; display: grid; place-items: center;
+      border: 1px solid rgba(255,255,255,.18); border-radius: 50%; color: #e0bd9d;
+    }
+    .contact-form {
+      position: relative; z-index: 1; background: var(--paper);
+      color: var(--ink); border-radius: 21px; padding: 25px;
+      display: grid; gap: 13px;
+    }
+    .contact-form h3 { color: var(--green); font-size: 1.15rem; margin-bottom: 1px; }
+    .field { display: grid; gap: 6px; }
+    .field label { color: #56645a; font-size: .78rem; font-weight: 700; }
+    .field input, .field textarea {
+      width: 100%; border: 1px solid #e2e3d9; background: #fbfaf6;
+      color: var(--ink); border-radius: 10px; padding: 11px 13px;
+      outline: none; transition: border .2s, box-shadow .2s;
+    }
+    .field input:focus, .field textarea:focus {
+      border-color: #8ca58b; box-shadow: 0 0 0 3px rgba(140,165,139,.16);
+    }
+    .field textarea { resize: vertical; min-height: 88px; }
+    .contact-form .button { justify-self: start; min-width: 145px; }
+    .form-note { color: #92988f; font-size: .68rem; margin-top: -3px; }
 
     /* ส่วนท้ายเว็บไซต์ */
-    footer { background: #294b39; color: #e8eee8; text-align: center; padding: 24px 10px; }
-    footer small { color: #c4d0c5; }
+    .footer { background: #203d2e; color: #ecf0e9; padding: 28px 0; }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; flex-wrap: wrap;
+    }
+    .footer-brand { color: #fff; font-family: Georgia, serif; font-size: 1.1rem; letter-spacing: .08em; }
+    .footer-brand small { display: block; color: #d7b18e; font-family: Tahoma, sans-serif; font-size: .63rem; letter-spacing: .2em; }
+    .footer-copy { color: #bfcdbf; font-size: .72rem; }
 
-    /* ปรับการแสดงผลสำหรับหน้าจอแท็บเล็ตและโทรศัพท์ */
+    /* ปุ่มกลับขึ้นด้านบนและข้อความแจ้งเตือน */
+    .back-top {
+      position: fixed; right: 22px; bottom: 22px; z-index: 30;
+      width: 44px; height: 44px; border: 1px solid #d9ded5;
+      border-radius: 50%; background: var(--paper); color: var(--green);
+      box-shadow: 0 8px 24px rgba(31,49,39,.12);
+      opacity: 0; pointer-events: none; transform: translateY(8px);
+      transition: .22s ease;
+    }
+    .back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; z-index: 80;
+      transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+      background: var(--green); color: white; border-radius: 999px;
+      padding: 12px 20px; box-shadow: var(--shadow); font-size: .85rem;
+      transition: .25s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ลูกเล่นแสดงเนื้อหาเมื่อเลื่อนมาถึง และรองรับผู้ที่ปิดการเคลื่อนไหว */
+    .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s ease; }
+    .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ปรับเมนูและการจัดวางสำหรับแท็บเล็ต */
+    @media (max-width: 900px) {
+      .nav { min-height: 96px; }
+      .brand-logo { width: 144px; height: 96px; }
+      .nav-links { gap: 15px; }
+      .nav-links a { font-size: .82rem; }
+      .hero-grid { gap: 34px; }
+      .price-layout { gap: 30px; }
+    }
+
+    /* เมนูมือถือแบบกดเปิด-ปิด */
     @media (max-width: 760px) {
-      .nav { padding: 12px 0; flex-direction: column; }
-      .brand-mark { width:108px; height:66px; }
-      nav { justify-content: center; gap: 15px; }
-      .hero, .contact-box { grid-template-columns: 1fr; }
-      .hero { padding: 45px 0; gap: 25px; }
-      .hero img { height: 260px; }
-      .cards { grid-template-columns: 1fr; }
-      section { padding: 48px 0; }
-      .price-wrap { padding: 15px; overflow-x: auto; }
-      table { min-width: 420px; }
+      html { scroll-padding-top: 88px; }
+      .topline-inner { justify-content: center; min-height: 29px; font-size: .62rem; }
+      .topline span:last-child { display: none; }
+      .nav { min-height: 88px; }
+      .brand-logo { width: 130px; height: 86px; }
+      .nav-toggle { display: flex; }
+      .nav-links {
+        position: absolute; left: 0; right: 0; top: 100%;
+        display: grid; gap: 0; padding: 0 5%;
+        background: rgba(248,246,239,.98); border-bottom: 1px solid var(--line);
+        box-shadow: 0 16px 25px rgba(38,53,44,.08);
+        max-height: 0; overflow: hidden; opacity: 0; pointer-events: none;
+        transition: max-height .28s ease, opacity .2s ease, padding .28s ease;
+      }
+      .nav-links.is-open {
+        max-height: 360px; padding: 8px 5% 16px; opacity: 1; pointer-events: auto;
+      }
+      .nav-links a { padding: 10px 4px; font-size: .91rem; }
+      .nav-links a:not(.nav-cta)::after { display: none; }
+      .nav-links .nav-cta { justify-self: start; margin-top: 7px; padding: 9px 16px; }
+      .hero { padding: 48px 0 44px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      .hero h1 { font-size: clamp(2.5rem, 10vw, 3.7rem); }
+      .hero-visual { margin-left: 18px; }
+      .hero-photo { height: clamp(280px, 68vw, 420px); }
+      .photo-caption { left: -18px; bottom: 26px; }
+      .offerings { padding-bottom: 48px; }
+      .offering-row { grid-template-columns: 1fr; }
+      .offering { justify-content: flex-start; padding: 14px 8px; }
+      .offering + .offering { border-left: 0; border-top: 1px solid var(--line); }
+      .story { padding: 62px 0; }
+      .story-grid { grid-template-columns: 1fr; gap: 28px; }
+      .story-card { min-height: 0; }
+      .menu-section { padding: 64px 0; }
+      .menu-top { display: block; }
+      .menu-top .section-copy { margin-top: 10px; }
+      .menu-cards { grid-template-columns: 1fr; max-width: 500px; margin-inline: auto; }
+      .menu-card img { height: 245px; }
+      .price-section { padding: 62px 0; }
+      .price-layout { grid-template-columns: 1fr; gap: 25px; }
+      .price-intro .button { margin-top: 17px; }
+      .contact-section { padding: 62px 0; }
+      .contact-panel { grid-template-columns: 1fr; gap: 25px; padding: 23px; }
+      .contact-form { padding: 20px; }
+    }
+    @media (max-width: 430px) {
+      .container { width: min(100% - 34px, 1160px); }
+      .hero-actions { align-items: stretch; flex-direction: column; max-width: 230px; }
+      .hero-actions .button { width: 100%; }
+      .photo-caption { left: -12px; }
+      .price-paper { padding: 20px 17px; }
+      .price-paper td { font-size: .82rem; }
+      .footer-inner { justify-content: center; text-align: center; }
     }
   </style>
 </head>
 
 <body>
-  <!-- HEADER คือส่วนหัวของเว็บไซต์ และ NAV คือเมนูเชื่อมไปยังส่วนต่าง ๆ -->
-  <header>
+  <!-- แถบบนสุดสื่อบรรยากาศของร้าน -->
+  <div class="topline">
+    <div class="container topline-inner">
+      <span>MELLOW BREW &nbsp;·&nbsp; COFFEE & MORE</span>
+      <span>A LITTLE PLACE TO SLOW DOWN</span>
+    </div>
+  </div>
+
+  <!-- HEADER และ NAV เป็นส่วนหัวและเมนูนำทางของเว็บไซต์ -->
+  <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="#home" aria-label="Mellow Brew หน้าแรก"><img class="brand-mark" src="assets/mellow-brew-mark.webp" alt="โลโก้ Mellow Brew Coffee and More"></a>
-      <nav aria-label="เมนูหลัก">
+      <a class="brand" href="#home" aria-label="Mellow Brew หน้าแรก">
+        <img class="brand-logo" src="assets/mellow-brew-logo.webp" alt="MELLOW BREW – COFFEE & MORE">
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="siteNav">
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="siteNav" aria-label="เมนูหลัก">
         <a href="#home">หน้าแรก</a>
-        <a href="#about">เกี่ยวกับร้าน</a>
+        <a href="#about">เรื่องราวของเรา</a>
         <a href="#menu">เมนูแนะนำ</a>
         <a href="#prices">ราคา</a>
         <a href="#contact">ติดต่อเรา</a>
+        <a class="nav-cta" href="#menu">เลือกเมนูโปรด</a>
       </nav>
     </div>
   </header>
 
-  <!-- MAIN คือเนื้อหาหลักของหน้าเว็บ -->
   <main>
-    <!-- SECTION แบ่งเนื้อหาเป็นส่วน และ H1 ใช้เป็นหัวข้อหลัก -->
-    <section class="container hero" id="home">
-      <div>
-        <div class="eyebrow">A LITTLE PLACE TO SLOW DOWN</div>
-        <h1>พักสักนิด<br>แล้วจิบกาแฟดี ๆ</h1>
-        <p>ยินดีต้อนรับสู่ Mellow Brew คาเฟ่เล็ก ๆ ที่ตั้งใจเสิร์ฟกาแฟหอม ๆ และขนมอบสดใหม่ ในบรรยากาศอบอุ่นสบาย ๆ เหมาะกับทุกวันของคุณ</p>
-        <a class="btn" href="#menu">เลือกชมเมนูของเรา</a>
-      </div>
-      <!-- IMG ใช้แสดงรูปภาพ โดย SRC ระบุที่อยู่รูป และ ALT อธิบายรูปภาพ -->
-      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85" alt="บรรยากาศร้านกาแฟแสนอบอุ่น">
-    </section>
-
-    <!-- SECTION เกี่ยวกับร้าน ใช้ P สำหรับย่อหน้า -->
-    <section id="about" style="background:#f1f3ed;">
-      <div class="container section-head">
-        <div class="eyebrow">OUR STORY</div>
-        <h2>เรื่องราวของ Mellow Brew</h2>
-        <p>เราเชื่อว่าความสุขเล็ก ๆ เริ่มต้นได้จากเครื่องดื่มแก้วโปรด</p>
-      </div>
-      <div class="container" style="max-width:760px;text-align:center;color:#68756c;">
-        <p>ร้านกาแฟของเราคัดสรรเมล็ดกาแฟและวัตถุดิบคุณภาพดี ใส่ใจในทุกขั้นตอน ตั้งแต่การชงเครื่องดื่มจนถึงการบริการ เพื่อให้ทุกคนได้ใช้เวลาพักผ่อนอย่างมีความสุข</p>
-      </div>
-    </section>
-
-    <!-- ARTICLE ใช้จัดกลุ่มเนื้อหาที่สมบูรณ์ในตัวเอง เช่น การ์ดสินค้า -->
-    <section id="menu">
-      <div class="container section-head">
-        <div class="eyebrow">FAVORITES</div>
-        <h2>เมนูแนะนำ</h2>
-        <p>เมนูยอดนิยมที่อยากให้คุณได้ลอง</p>
-      </div>
-      <div class="container cards">
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80" alt="กาแฟลาเต้">
-          <div class="card-content">
-            <h3>ลาเต้เย็น</h3>
-            <p>กาแฟเอสเปรสโซผสมนมสด รสนุ่มละมุน</p>
-            <div class="price">65 บาท</div>
+    <!-- HERO: ข้อความต้อนรับและภาพบรรยากาศร้าน -->
+    <section class="hero container" id="home">
+      <div class="hero-grid">
+        <div class="reveal">
+          <div class="hero-kicker">A LITTLE PLACE TO SLOW DOWN</div>
+          <h1>พักสักนิด<br>แล้วจิบกาแฟ<em>ดี ๆ</em></h1>
+          <p class="hero-text">
+            ยินดีต้อนรับสู่ Mellow Brew คาเฟ่เล็ก ๆ ที่ตั้งใจเสิร์ฟกาแฟหอม ๆ
+            เครื่องดื่มแก้วโปรด และขนมอบสดใหม่ ในบรรยากาศอบอุ่นสบาย ๆ
+            เหมาะกับทุกช่วงเวลาของคุณ
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#menu">เลือกชมเมนูของเรา <span class="arrow">→</span></a>
+            <a class="button button-outline" href="#about">รู้จัก Mellow Brew</a>
           </div>
-        </article>
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80" alt="ชาเขียวมัทฉะ">
-          <div class="card-content">
-            <h3>มัทฉะลาเต้</h3>
-            <p>ชาเขียวมัทฉะหอมเข้มข้น ผสานนมสด</p>
-            <div class="price">75 บาท</div>
-          </div>
-        </article>
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80" alt="ครัวซองต์อบใหม่">
-          <div class="card-content">
-            <h3>ครัวซองต์</h3>
-            <p>ขนมอบกรอบนอกนุ่มใน หอมเนยสด</p>
-            <div class="price">55 บาท</div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- TABLE ใช้แสดงข้อมูลราคาอย่างเป็นระเบียบ -->
-    <section id="prices" style="background:#f1f3ed;">
-      <div class="container section-head">
-        <div class="eyebrow">MENU & PRICE</div>
-        <h2>รายการและราคา</h2>
-        <p>เลือกเมนูที่ชอบได้เลย</p>
-      </div>
-      <div class="container price-wrap">
-        <table>
-          <tr><th>รายการ</th><th style="text-align:right;">ราคา</th></tr>
-          <tr><td>เอสเปรสโซเย็น</td><td>60 บาท</td></tr>
-          <tr><td>ลาเต้เย็น</td><td>65 บาท</td></tr>
-          <tr><td>มัทฉะลาเต้</td><td>75 บาท</td></tr>
-          <tr><td>ครัวซองต์</td><td>55 บาท</td></tr>
-        </table>
-      </div>
-    </section>
-
-    <!-- FORM ใช้รับข้อมูลจากผู้เข้าชม ตัวอย่างนี้ยังไม่ได้บันทึกลงฐานข้อมูล -->
-    <section id="contact">
-      <div class="container contact-box">
-        <div>
-          <div class="eyebrow">SAY HELLO</div>
-          <h2>ติดต่อเรา</h2>
-          <p>มีคำถามหรือข้อเสนอแนะ ฝากข้อความไว้ได้เลย</p>
-          <p style="margin-top:18px;">📍 เปิดทุกวัน 08.00–18.00 น.</p>
-          <p>☎ 02-123-4567</p>
+          <div class="hero-note">Coffee · Matcha · Fresh bakes</div>
         </div>
-        <form id="contactForm">
-          <div>
-            <label for="fullname">ชื่อ-นามสกุล</label>
-            <input id="fullname" name="fullname" type="text" placeholder="กรอกชื่อของคุณ" required>
+
+        <div class="hero-visual reveal">
+          <img class="hero-photo"
+            src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=88"
+            alt="บรรยากาศคาเฟ่อบอุ่น รายล้อมด้วยต้นไม้และมุมกาแฟ"
+            fetchpriority="high">
+          <div class="photo-caption">
+            <span class="caption-mark">☕</span>
+            <span><strong>A softer kind of day</strong><small>Take your time. Enjoy your cup.</small></span>
           </div>
-          <div>
-            <label for="email">อีเมล</label>
-            <input id="email" name="email" type="email" placeholder="example@email.com" required>
+        </div>
+      </div>
+    </section>
+
+    <!-- แนะนำสิ่งที่มีในร้านแบบสั้น ๆ -->
+    <section class="offerings container" aria-label="หมวดหมู่ของร้าน">
+      <div class="offering-row reveal">
+        <div class="offering">
+          <span class="offering-icon">☕</span>
+          <span><strong>กาแฟแก้วโปรด</strong><small>Coffee made for your moment</small></span>
+        </div>
+        <div class="offering">
+          <span class="offering-icon">🍵</span>
+          <span><strong>ชาและเครื่องดื่ม</strong><small>A little something refreshing</small></span>
+        </div>
+        <div class="offering">
+          <span class="offering-icon">🥐</span>
+          <span><strong>ขนมอบสดใหม่</strong><small>Sweet treats to go with your cup</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT: เรื่องราวและแนวคิดของ MELLOW BREW -->
+    <section class="story" id="about">
+      <div class="container story-grid">
+        <div class="story-card reveal">
+          <div class="story-quote">ความสุขเรียบง่าย<br>เริ่มต้นได้จากแก้วโปรด</div>
+          <div class="story-sign">MELLOW MOMENTS · EVERY DAY</div>
+        </div>
+        <div class="story-copy reveal">
+          <div class="eyebrow">OUR STORY</div>
+          <h2 class="section-title">เรื่องราวของ Mellow Brew</h2>
+          <p class="section-copy">
+            เราเชื่อว่าความสุขเล็ก ๆ เริ่มต้นได้จากเครื่องดื่มแก้วโปรด
+            ร้านกาแฟของเราคัดสรรเมล็ดกาแฟและวัตถุดิบคุณภาพดี
+            ใส่ใจในทุกขั้นตอน ตั้งแต่การชงเครื่องดื่มจนถึงการบริการ
+            เพื่อให้ทุกคนได้ใช้เวลาพักผ่อนอย่างมีความสุข
+          </p>
+          <span class="story-divider"></span>
+          <p class="section-copy">MELLOW BREW – COFFEE & MORE ไม่ใช่แค่กาแฟหนึ่งแก้ว แต่คือช่วงเวลาสบาย ๆ ที่อยากให้คุณได้กลับมาหาเสมอ</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU: การ์ดเมนูแนะนำพร้อมรูปภาพและราคา -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="menu-top">
+          <div class="section-heading reveal">
+            <div class="eyebrow">MADE TO BE ENJOYED</div>
+            <h2 class="section-title">เมนูแนะนำ</h2>
+            <p class="section-copy">เลือกความละมุนที่ใช่สำหรับวันนี้ จะเป็นกาแฟ ชา หรือขนมอบก็เติมช่วงเวลาธรรมดาให้พิเศษขึ้นได้</p>
           </div>
-          <div>
-            <label for="message">ข้อความ</label>
-            <textarea id="message" name="message" placeholder="พิมพ์ข้อความที่ต้องการติดต่อ"></textarea>
+          <a class="button button-outline reveal" href="#prices">ดูรายการราคาทั้งหมด <span class="arrow">→</span></a>
+        </div>
+
+        <div class="menu-cards">
+          <article class="menu-card reveal">
+            <div class="menu-image-wrap">
+              <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85" alt="ลาเต้เย็นในแก้วกาแฟ">
+              <span class="menu-type">COFFEE</span>
+            </div>
+            <div class="menu-info">
+              <h3>ลาเต้เย็น</h3>
+              <p>กาแฟเอสเปรสโซผสมนมสด รสนุ่มละมุน ดื่มง่ายในทุกวัน</p>
+              <div class="menu-bottom"><small>A mellow coffee moment</small><span class="menu-price">65 บาท</span></div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal">
+            <div class="menu-image-wrap">
+              <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=85" alt="ชาเขียวมัทฉะลาเต้">
+              <span class="menu-type">MATCHA</span>
+            </div>
+            <div class="menu-info">
+              <h3>มัทฉะลาเต้</h3>
+              <p>ชาเขียวมัทฉะหอมเข้มข้น ผสานความนุ่มของนมสด</p>
+              <div class="menu-bottom"><small>A little green goodness</small><span class="menu-price">75 บาท</span></div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal">
+            <div class="menu-image-wrap">
+              <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85" alt="ครัวซองต์อบใหม่">
+              <span class="menu-type">BAKERY</span>
+            </div>
+            <div class="menu-info">
+              <h3>ครัวซองต์</h3>
+              <p>ขนมอบกรอบนอกนุ่มใน หอมเนยสด เข้ากันดีกับกาแฟแก้วโปรด</p>
+              <div class="menu-bottom"><small>Fresh from the oven</small><span class="menu-price">55 บาท</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICE: ตารางราคาเพื่อดูรายการได้สะดวก -->
+    <section class="price-section" id="prices">
+      <div class="container price-layout">
+        <div class="price-intro reveal">
+          <div class="eyebrow">A LITTLE MENU FOR YOU</div>
+          <h2 class="section-title">Everyday<br>favorites.</h2>
+          <p>เมนูโปรดที่เลือกได้ง่าย ๆ ในทุกวัน ลองจับคู่เครื่องดื่มแก้วโปรดกับขนมอบสักชิ้น</p>
+          <a class="button" href="#contact">สอบถามเพิ่มเติม <span class="arrow">→</span></a>
+        </div>
+
+        <div class="price-paper reveal">
+          <table>
+            <thead><tr><th scope="col">MENU</th><th scope="col">PRICE</th></tr></thead>
+            <tbody>
+              <tr><td>เอสเปรสโซเย็น</td><td>60 บาท</td></tr>
+              <tr><td>ลาเต้เย็น</td><td>65 บาท</td></tr>
+              <tr><td>มัทฉะลาเต้</td><td>75 บาท</td></tr>
+              <tr><td>ครัวซองต์</td><td>55 บาท</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT: ข้อมูลติดต่อและแบบฟอร์มตัวอย่าง -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="contact-info reveal">
+            <div class="eyebrow">SAY HELLO</div>
+            <h2>แวะมาทักทาย<br>แล้วพักใจไปด้วยกัน</h2>
+            <p>มีคำถามหรือข้อเสนอแนะเกี่ยวกับ Mellow Brew ฝากข้อความถึงเราได้เลย</p>
+            <div class="contact-details">
+              <div class="contact-detail"><span>◷</span><span>เปิดทุกวัน 08.00–18.00 น.</span></div>
+              <div class="contact-detail"><span>☎</span><span>02-123-4567</span></div>
+              <div class="contact-detail"><span>✉</span><span>ยินดีรับฟังทุกคำทักทาย</span></div>
+            </div>
           </div>
-          <button class="btn" type="submit">ส่งข้อความ</button>
-        </form>
+
+          <form class="contact-form reveal" id="contactForm">
+            <h3>ส่งข้อความถึงเรา</h3>
+            <div class="field">
+              <label for="fullname">ชื่อ-นามสกุล</label>
+              <input id="fullname" name="fullname" type="text" placeholder="กรอกชื่อของคุณ" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">อีเมล</label>
+              <input id="email" name="email" type="email" placeholder="example@email.com" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="message">ข้อความ</label>
+              <textarea id="message" name="message" placeholder="พิมพ์ข้อความที่ต้องการติดต่อ"></textarea>
+            </div>
+            <button class="button" type="submit">ส่งข้อความ <span class="arrow">→</span></button>
+            <p class="form-note">แบบฟอร์มนี้เป็นตัวอย่างสำหรับทดลองใช้งาน ยังไม่ได้เชื่อมต่อระบบรับข้อความจริง</p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER คือส่วนท้ายเว็บไซต์ -->
-  <footer>
-    <p><strong>MELLOW BREW</strong> · เติมความสุขในทุกวัน</p>
-    <small>Copyright © 2026 Mellow Brew. All rights reserved.</small>
+  <!-- FOOTER: ส่วนท้ายของเว็บไซต์ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">MELLOW BREW<small>COFFEE & MORE</small></div>
+      <div class="footer-copy">© 2026 MELLOW BREW · A LITTLE PLACE TO SLOW DOWN</div>
+    </div>
   </footer>
 
+  <button class="back-top" id="backTop" type="button" aria-label="กลับขึ้นด้านบน">↑</button>
+  <div class="toast" id="formToast" role="status" aria-live="polite">ขอบคุณสำหรับข้อความค่ะ ☕</div>
+
   <script>
-    // JavaScript ตัวอย่าง: แสดงข้อความเมื่อกดส่งฟอร์ม (ยังไม่เชื่อมต่อฐานข้อมูล)
-    document.getElementById("contactForm").addEventListener("submit", function(event) {
+    // เปิด-ปิดเมนูบนโทรศัพท์ และปิดเมนูเมื่อเลือกหัวข้อแล้ว
+    const navToggle = document.getElementById("navToggle");
+    const siteNav = document.getElementById("siteNav");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-expanded", String(!isOpen));
+      navToggle.setAttribute("aria-label", isOpen ? "เปิดเมนู" : "ปิดเมนู");
+      siteNav.classList.toggle("is-open", !isOpen);
+    });
+
+    siteNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "เปิดเมนู");
+        siteNav.classList.remove("is-open");
+      });
+    });
+
+    // แสดงเนื้อหาอย่างนุ่มนวลเมื่อเลื่อนมาถึงแต่ละส่วน
+    document.documentElement.classList.add("js");
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => revealObserver.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("is-visible"));
+    }
+
+    // แสดงปุ่มกลับขึ้นด้านบนเมื่อเลื่อนหน้าเว็บลงมา
+    const backTop = document.getElementById("backTop");
+    window.addEventListener("scroll", () => {
+      backTop.classList.toggle("visible", window.scrollY > 420);
+    }, { passive: true });
+    backTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // ฟอร์มตัวอย่าง: แจ้งผลบนหน้าเว็บโดยไม่ใช้กล่อง Alert
+    const contactForm = document.getElementById("contactForm");
+    const formToast = document.getElementById("formToast");
+    let toastTimer;
+    contactForm.addEventListener("submit", event => {
       event.preventDefault();
-      alert("ขอบคุณสำหรับข้อความ ทางร้านได้รับข้อมูลตัวอย่างแล้ว");
-      this.reset();
+      formToast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => formToast.classList.remove("show"), 3200);
+      contactForm.reset();
     });
   </script>
 </body>
